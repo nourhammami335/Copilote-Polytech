@@ -1,6 +1,11 @@
 <a class="skip" href="#contenu">Aller au contenu principal</a>
 <header class="topbar">
-  <a routerLink="/" class="brand" aria-label="Description Caméléon, retour à l'accueil">🦎 <strong>Caméléon</strong> <span>× Decathlon</span></a>
+  <a routerLink="/" class="brand" aria-label="Decathlon – Description Caméléon, retour à l'accueil">
+    <img src="decathlon-logo.svg" alt="Decathlon" width="132" height="26" />
+    <span class="brand-name"><strong>Caméléon</strong><small>Smart description</small></span>
+  </a>
+  <details class="a11y" open>
+  <summary>♿ Accessibilité</summary>
   <section class="a11y-bar" aria-label="Réglages d'accessibilité">
     <button type="button" (click)="prefs.bump(-0.1)" [disabled]="prefs.fontScale() <= 0.85" aria-label="Diminuer la taille du texte">A−</button>
     <button type="button" (click)="prefs.bump(0.1)" [disabled]="prefs.fontScale() >= 1.5" aria-label="Augmenter la taille du texte">A+</button>
@@ -14,10 +19,12 @@
       Police facile
     </button>
   </section>
+  </details>
 </header>
 <main id="contenu" tabindex="-1">
   <router-outlet />
 </main>
 <footer class="footer">
+  <img src="decathlon-logo.svg" alt="Decathlon" width="110" height="22" />
   <p>Projet Nuit de l'Info 2026 – défi Decathlon. Données produits : fichiers JSON du défi. Les avis et accessoires sont des données de démonstration.</p>
 </footer>
