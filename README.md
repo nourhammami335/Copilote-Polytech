@@ -8,7 +8,7 @@ Fiche produit dont l'interface, le discours et les fonctions changent selon l'ar
 cd back_end && npm install && npm start          # API sur :3000
 cd front_end/front_end && npm install && npm start # Angular sur :4200 (proxy /api)
 ```
-IA optionnelle : `ANTHROPIC_API_KEY=... npm start` (clé côté serveur uniquement, modèle réglable via `LLM_MODEL`).
+IA optionnelle (Groq) : copiez `back_end/.env.example` en `back_end/.env` et renseignez `GROQ_API_KEY` (le fichier `.env` est ignoré par git). Alternative : `ANTHROPIC_API_KEY`. Modèle réglable via `LLM_MODEL`.
 Sans clé, tout fonctionne en **mode dégradé** (règles locales), l'interface l'indique.
 
 ## Niveaux du défi
