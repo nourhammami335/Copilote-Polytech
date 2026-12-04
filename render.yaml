@@ -1,0 +1,30 @@
+# Blueprint Render : crée l'API et le site depuis ce dépôt GitHub
+services:
+  - type: web
+    name: decathlon-smart-description-api
+    runtime: node
+    rootDir: back_end
+    buildCommand: npm install
+    startCommand: npm start
+    plan: free
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: GROQ_API_KEY
+        sync: false   # à saisir dans Render (jamais dans le code)
+
+  - type: web
+    name: decathlon-smart-description
+    runtime: node
+    rootDir: front_end/front_end
+    buildCommand: npm install && npm run build
+    startCommand: npm run serve:ssr:front_end
+    plan: free
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: API_URL
+        fromService:
+          type: web
+          name: decathlon-smart-description-api
+          envVarKey: RENDER_EXTERNAL_URL
