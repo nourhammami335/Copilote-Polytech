@@ -30,7 +30,7 @@ async function call(system, user, signal) {
         messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
       }),
     });
-    if (!r.ok) throw new Error('LLM HTTP ' + r.status);
+    if (!r.ok) throw new Error('Groq HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200));
     const data = await r.json();
     return data.choices?.[0]?.message?.content || '';
   }

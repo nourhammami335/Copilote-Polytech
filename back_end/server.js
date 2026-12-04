@@ -53,8 +53,9 @@ app.post('/api/products/:id/adapt', async (req, res) => {
   if (!p) return res.status(404).json({ error: 'Produit inconnu' });
   const level = LEVELS.includes(req.body?.level) ? req.body.level : 'debutant';
   const key = `adapt:${p.id}:${level}`;
-  if (!cache.has(key)) cache.set(key, await smart.adapt(p, level));
-  res.json(cache.get(key));
+  let out = cache.get(key);
+  if (!out) { out = await smart.adapt(p, level); if (out.mode === 'ai' || !llm.enabled()) cache.set(key, out); }
+  res.json(out);
 });
 
 app.post('/api/products/:id/reviews/sort', async (req, res) => {
@@ -62,8 +63,9 @@ app.post('/api/products/:id/reviews/sort', async (req, res) => {
   if (!p) return res.status(404).json({ error: 'Produit inconnu' });
   const profile = LEVELS.includes(req.body?.profile) ? req.body.profile : 'debutant';
   const key = `rev:${p.id}:${profile}`;
-  if (!cache.has(key)) cache.set(key, await smart.sortReviews(p, profile));
-  res.json(cache.get(key));
+  let out = cache.get(key);
+  if (!out) { out = await smart.sortReviews(p, profile); if (out.mode === 'ai' || !llm.enabled()) cache.set(key, out); }
+  res.json(out);
 });
 
 app.post('/api/products/:id/reviews', (req, res) => {

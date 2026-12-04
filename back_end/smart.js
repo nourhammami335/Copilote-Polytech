@@ -62,6 +62,7 @@ async function adapt(product, level) {
       glossary: Array.isArray(out.glossary) ? out.glossary.slice(0, 5) : base.glossary,
       notice: out.caveat ? String(out.caveat) : 'Reformulé par IA à partir de la fiche officielle ; vérifiez les chiffres.' };
   } catch (e) {
+    console.warn('[IA] reformulation en repli :', e.message);
     return { ...base, notice: 'IA indisponible : version sans IA affichée.' };
   }
 }
@@ -103,6 +104,7 @@ async function sortReviews(product, profile) {
       .sort((a, b) => b.score - a.score);
     return { mode: 'ai', model: llm.MODEL, reviews: merged };
   } catch (e) {
+    console.warn('[IA] tri des avis en repli :', e.message);
     return base;
   }
 }
