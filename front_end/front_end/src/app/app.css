@@ -1,0 +1,5 @@
+.topbar { display:flex; flex-wrap:wrap; gap:.75rem 1.5rem; align-items:center; justify-content:space-between; padding:.75rem 1.25rem; background:var(--surface); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
+.brand { color:var(--ink); text-decoration:none; font-size:1.15rem; }
+.brand span { color:var(--muted); }
+.a11y-bar { display:flex; flex-wrap:wrap; gap:.4rem; }
+.footer { padding:2rem 1.25rem; color:var(--muted); font-size:.85rem; max-width:70ch; margin:auto; }
