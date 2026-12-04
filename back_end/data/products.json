@@ -1,0 +1,892 @@
+{
+ "products": [
+  {
+   "id": "chaussettes-rs100",
+   "archetype": "everyday",
+   "name": "Chaussettes de sport hautes rs 100",
+   "brand": "DECATHLON",
+   "sport": "Tennis",
+   "tagline": "Cette chaussette de tennis Artengo à majorité coton , permet de débuter la pratique du tennis  en toute confiance, avec un produit adapté aux contraintes de ce sport. Vendues en lot de 3 paires.",
+   "description": "le joueur de tennis DEBUTANT souhaitant une chaussette confortable adaptée à sa pratique.",
+   "designedFor": "le joueur de tennis DEBUTANT souhaitant une chaussette confortable adaptée à sa pratique.",
+   "rating": {
+    "notation": 4.76,
+    "count": 6927
+   },
+   "variants": [
+    {
+     "id": "962376",
+     "label": "noir",
+     "hex": "#000000",
+     "name": "Chaussettes de sport hautes rs 100 noir lot de 3",
+     "images": [
+      "https://contents.mediadecathlon.com/p1789916/k$72113458523d23bcc008f6c2f662d1d0/picture.jpg",
+      "https://contents.mediadecathlon.com/p1789917/k$1eb095420977406e495ee8aea94f603b/picture.jpg",
+      "https://contents.mediadecathlon.com/p1789915/k$598e6c5b86d172a6b7e01c184deea2dd/picture.jpg",
+      "https://contents.mediadecathlon.com/p1789910/k$b0caccfd12e9d74ddb780694922436da/picture.jpg",
+      "https://contents.mediadecathlon.com/p1789913/k$4391bc544ca3ff2386a7c1fafce1f2ef/picture.jpg",
+      "https://contents.mediadecathlon.com/p1789912/k$0d681640c7caea19e6801ae2a84bb948/picture.jpg",
+      "https://contents.mediadecathlon.com/p1789914/k$ad9bb7b6888f25f5e42f0539b8796dfa/picture.jpg"
+     ],
+     "sizes": [
+      {
+       "label": "35/38",
+       "available": false,
+       "stores": 0,
+       "price": 3,
+       "oldPrice": null,
+       "discountRate": null
+      },
+      {
+       "label": "39/42",
+       "available": false,
+       "stores": 0,
+       "price": 3,
+       "oldPrice": null,
+       "discountRate": null
+      },
+      {
+       "label": "43/46",
+       "available": false,
+       "stores": 0,
+       "price": 3,
+       "oldPrice": null,
+       "discountRate": null
+      }
+     ],
+     "price": 3,
+     "pack": 3,
+     "composition": "Chaussettes: 79.0% Coton, 1.0% Élasthanne, 2.0% Polyamide, 18.0% Polyester"
+    },
+    {
+     "id": "8488911",
+     "label": "blanc",
+     "hex": "#FFFFFF",
+     "name": "Chaussettes de sport hautes rs 100 blanche lot de 3",
+     "images": [
+      "https://contents.mediadecathlon.com/p2204947/k$ab29598d48ee60733e360fa1b3468413/picture.jpg",
+      "https://contents.mediadecathlon.com/p2222820/k$a33dd47667d44ceed22560f1c85f2ea5/picture.jpg",
+      "https://contents.mediadecathlon.com/p2222819/k$dcd3ad2733bd369c4f7b21023a1629b6/picture.jpg",
+      "https://contents.mediadecathlon.com/p2220460/k$6503892b2926cb9b5f970aed3a4e04b6/picture.jpg",
+      "https://contents.mediadecathlon.com/p2220459/k$69e91846c58fc39e5f8d8b671741cd83/picture.jpg",
+      "https://contents.mediadecathlon.com/p1339711/k$08d3d30394b3055ddbfd490073a41dad/picture.jpg",
+      "https://contents.mediadecathlon.com/p1339713/k$80e6b97c56c468d895607942a3bf1b66/picture.jpg",
+      "https://contents.mediadecathlon.com/p1339709/k$3d62ef81c7dd4fa4d05d309a2b5b99f0/picture.jpg"
+     ],
+     "sizes": [
+      {
+       "label": "35/38",
+       "available": true,
+       "stores": 3,
+       "price": 3.79,
+       "oldPrice": null,
+       "discountRate": null
+      },
+      {
+       "label": "39/42",
+       "available": true,
+       "stores": 5,
+       "price": 3.79,
+       "oldPrice": null,
+       "discountRate": null
+      },
+      {
+       "label": "43/46",
+       "available": false,
+       "stores": 1,
+       "price": 3.79,
+       "oldPrice": null,
+       "discountRate": null
+      }
+     ],
+     "price": 3.79,
+     "pack": 3,
+     "composition": "Chaussettes: 79.0% Coton, 1.0% Élasthanne, 2.0% Polyamide, 18.0% Polyester"
+    },
+    {
+     "id": "8795952",
+     "label": "blanc ultra",
+     "hex": "#F7F7FF",
+     "name": "Chaussettes de sport hautes lot de 3, RS 100 blanc",
+     "images": [
+      "https://contents.mediadecathlon.com/p3061753/k$337c55202eef5213970d0dc3e895112f/picture.jpg",
+      "https://contents.mediadecathlon.com/p3061852/k$7c21bf222a216c6839ad5ac065030eeb/picture.jpg",
+      "https://contents.mediadecathlon.com/p3061770/k$038af16c7bf26be67714812be453b5c7/picture.jpg",
+      "https://contents.mediadecathlon.com/p3061802/k$023248fa542ebfbd0678f3adf4c30517/picture.jpg",
+      "https://contents.mediadecathlon.com/p3061862/k$07a78846c84880659338bed47befd3a5/picture.jpg"
+     ],
+     "sizes": [
+      {
+       "label": "35/38",
+       "available": true,
+       "stores": 264,
+       "price": 3.99,
+       "oldPrice": null,
+       "discountRate": null
+      },
+      {
+       "label": "39/42",
+       "available": true,
+       "stores": 264,
+       "price": 3.99,
+       "oldPrice": null,
+       "discountRate": null
+      },
+      {
+       "label": "43/46",
+       "available": true,
+       "stores": 266,
+       "price": 3.99,
+       "oldPrice": null,
+       "discountRate": null
+      }
+     ],
+     "price": 3.99,
+     "pack": 3,
+     "composition": "Chaussettes: 79.0% Coton, 1.0% Élasthanne, 2.0% Polyamide, 18.0% Polyester"
+    },
+    {
+     "id": "8795951",
+     "label": "noir fumé",
+     "hex": "#2C2B2E",
+     "name": "Chaussettes de sport hautes lot de 3, RS 100 noir",
+     "images": [
+      "https://contents.mediadecathlon.com/p3061813/k$7a76e90bdc221cbf07d7ff142c671258/picture.jpg",
+      "https://contents.mediadecathlon.com/p3061887/k$bfe72e902f8593a206c497919e289ce5/picture.jpg",
+      "https://contents.mediadecathlon.com/p3061809/k$04d8a68b7bcbf2365779a9ed5a5ee4f6/picture.jpg",
+      "https://contents.mediadecathlon.com/p3061875/k$ad500a75bd627d3f186d55f5544e8529/picture.jpg",
+      "https://contents.mediadecathlon.com/p3061757/k$af295223c52d5903e661189712e201d4/picture.jpg"
+     ],
+     "sizes": [
+      {
+       "label": "35/38",
+       "available": true,
+       "stores": 8,
+       "price": 3.99,
+       "oldPrice": null,
+       "discountRate": null
+      },
+      {
+       "label": "39/42",
+       "available": true,
+       "stores": 6,
+       "price": 3.99,
+       "oldPrice": null,
+       "discountRate": null
+      },
+      {
+       "label": "43/46",
+       "available": true,
+       "stores": 10,
+       "price": 3.99,
+       "oldPrice": null,
+       "discountRate": null
+      }
+     ],
+     "price": 3.99,
+     "pack": 3,
+     "composition": "Chaussettes: 79.0% Coton, 1.0% Élasthanne, 2.0% Polyamide, 18.0% Polyester"
+    }
+   ],
+   "benefits": [
+    {
+     "label": "résistance au frottement",
+     "value": "Talon et pointe renforcés pour plus de résistance."
+    },
+    {
+     "label": "limitation des irritations",
+     "value": "Renforts bouclettes sur les zones de frottement. Confort du coton."
+    },
+    {
+     "label": "maintien du produit",
+     "value": "Chaussette formée pour épouser le pied. Bonne élasticité donnée par l'élasthanne"
+    }
+   ],
+   "features": [
+    {
+     "title": "La bouclette",
+     "text": "Au niveau  de la bouclette, le tissu est plus épais (plus de matière à cet endroit) ce qui vous procure plus de résistance et plus de confort.\nSur cette chaussette de sport Artengo, nous retrouvons de la bouclette sous le talon, sous les orteils et la plante des pieds."
+    }
+   ],
+   "structuration": {
+    "niveau de pratique": [
+     "débutant",
+     "tous niveaux"
+    ],
+    "intensité": [
+     "intensité faible"
+    ],
+    "type de tige": [
+     "tige haute"
+    ],
+    "matière principale": [
+     "coton"
+    ],
+    "style": [
+     "uni"
+    ],
+    "options": [
+     "avec bouclette"
+    ],
+    "limitation des irritations": [
+     "réduction des irritations"
+    ],
+    "conditionnement": [
+     "lot de 3 paires "
+    ],
+    "épaisseur de la chaussette": [
+     "fine"
+    ],
+    "hauteur de la chaussette": [
+     "mi-mollet"
+    ],
+    "zones renforcées": [
+     "renforts talons",
+     "renforts pointes"
+    ]
+   },
+   "care": [
+    "Laver avec un programme délicat.",
+    "Laver avant la première utilisation."
+   ],
+   "careSymbols": [
+    "Ne pas nettoyer à sec.",
+    "Séchage en sèche-linge à tambour rotatif possible. Basse température, température maximale de l’air évacué du tambour de 60°C.",
+    "Température maximale de lavage de 40°C. Traitement normal.",
+    "Ne pas repasser.",
+    "Blanchiment exclu."
+   ],
+   "guarantee": "1 an de garantie",
+   "weight": "0.112 kg",
+   "labTests": "Avant d'être vendues, nos chaussettes de sport Artengo subissent des tests en laboratoire et sur le terrain.\nDes tests en laboratoires sont menés pour valider les éléments suivants : toxicologie, résistance aux UV, résistance à l’abrasion, vieillissement accéléré et la résistance aux lavages répétés.\nLes tests terrains sont menés afin de valider nos produits dans des conditions de jeu réelles.",
+   "usageRestriction": null,
+   "notice": null,
+   "co2": {
+    "endOfLife": 0.014,
+    "production": 0.0,
+    "total": 1.453,
+    "transport": 0.038,
+    "use": 0.442
+   },
+   "url": "https://www.decathlon.fr/p/chaussettes-de-sport-hautes-rs-100-noir-lot-de-3/300219/c1m962376",
+   "sizeGuide": {
+    "type": "shoe",
+    "rows": [
+     {
+      "size": "35/38",
+      "from": 35,
+      "to": 38
+     },
+     {
+      "size": "39/42",
+      "from": 39,
+      "to": 42
+     },
+     {
+      "size": "43/46",
+      "from": 43,
+      "to": 46
+     }
+    ]
+   },
+   "packs": [
+    {
+     "qty": 3,
+     "label": "Lot de 3 paires",
+     "hint": "Le plus économique : une paire à ~1,30 €"
+    }
+   ],
+   "durability": [
+    {
+     "label": "Résistance (talon/pointe)",
+     "score": 4,
+     "why": "Talon et pointe renforcés."
+    },
+    {
+     "label": "Confort",
+     "score": 5,
+     "why": "79 % coton, bouclette sous le pied."
+    },
+    {
+     "label": "Maintien",
+     "score": 3,
+     "why": "1 % élasthanne : maintien correct, pas compressif."
+    },
+    {
+     "label": "Séchage rapide",
+     "score": 2,
+     "why": "Le coton sèche plus lentement que le synthétique."
+    }
+   ],
+   "accessories": [
+    {
+     "name": "Balles de tennis Artengo TB 100 (x3)",
+     "why": "Pour s’y mettre avec les mêmes marques que le pied.",
+     "icon": "🎾"
+    },
+    {
+     "name": "Chaussures de tennis Artengo",
+     "why": "Des chaussettes à bouclette + bonne semelle = moins d’ampoules.",
+     "icon": "👟"
+    },
+    {
+     "name": "Sac de lavage pour linge délicat",
+     "why": "Programme délicat 40 °C : elles durent plus longtemps.",
+     "icon": "🧺"
+    }
+   ],
+   "secondLife": {
+    "headline": "Un petit prix, pas un petit impact",
+    "points": [
+     "Empreinte carbone estimée : 1.45 kg CO₂e par lot (dont 0.44 à l’usage).",
+     "Laver à 40 °C et programme délicat prolonge la durée de vie.",
+     "Une chaussette trouée ? Raccommodage « darning » ou chiffons : les fibres de coton sont réutilisables."
+    ],
+    "repairScore": 2,
+    "repairLabel": "Réparable à la maison (raccommodage)"
+   },
+   "situations": [
+    {
+     "title": "Premier set de tennis",
+     "text": "Bouclette sous le talon et les orteils : moins de frottements quand on court latéralement."
+    },
+    {
+     "title": "Badminton, padel, squash",
+     "text": "Même confort sur les autres sports de raquette listés pour ce produit."
+    }
+   ],
+   "reviews": [
+    {
+     "id": "s1",
+     "author": "Camille",
+     "rating": 5,
+     "date": "2026-10-12",
+     "verified": true,
+     "helpful": 41,
+     "text": "Parfaites pour mes débuts au tennis : aucune ampoule après 2 h de jeu, la bouclette fait vraiment la différence au talon."
+    },
+    {
+     "id": "s2",
+     "author": "Marc",
+     "rating": 4,
+     "date": "2026-09-03",
+     "verified": true,
+     "helpful": 18,
+     "text": "Bon rapport qualité/prix pour un lot de 3. Elles tiennent le lavage à 40 °C mais le blanc jaunit un peu au bout de quelques mois."
+    },
+    {
+     "id": "s3",
+     "author": "Léa",
+     "rating": 2,
+     "date": "2026-08-21",
+     "verified": true,
+     "helpful": 27,
+     "text": "Taille 39/42 un peu grande pour mon pied (je fais du 39). Je prendrais la taille en dessous. Sinon qualité correcte."
+    },
+    {
+     "id": "s4",
+     "author": "xX_promo_Xx",
+     "rating": 5,
+     "date": "2026-11-01",
+     "verified": false,
+     "helpful": 0,
+     "text": "SUPER PRODUIT!!! achetez maintenant sur mon site http://promo-chaussettes.example -50% !!!"
+    },
+    {
+     "id": "s5",
+     "author": "Antoine",
+     "rating": 1,
+     "date": "2026-07-14",
+     "verified": false,
+     "helpful": 1,
+     "text": "Livraison en retard de 3 jours."
+    },
+    {
+     "id": "s6",
+     "author": "Sofia",
+     "rating": 5,
+     "date": "2026-06-30",
+     "verified": true,
+     "helpful": 12,
+     "text": "Je les utilise aussi pour le badminton en salle, elles amortissent bien. Je rachète."
+    },
+    {
+     "id": "s7",
+     "author": "Yanis",
+     "rating": 3,
+     "date": "2026-05-05",
+     "verified": true,
+     "helpful": 9,
+     "text": "Un peu chaudes en été car le coton garde l’humidité. Pour un usage intense je choisirais du synthétique."
+    }
+   ],
+   "reviewsDemo": true
+  },
+  {
+   "id": "gravel-af-apex",
+   "archetype": "technical",
+   "name": "Vélo gravel SRAM Apex 1x12v, GRVL AF Beige",
+   "brand": "VAN RYSEL",
+   "sport": "Gravel",
+   "tagline": "En quête de liberté et de nature? Sa transmission SRAM Apex mécanique 12 vitesses, ses pneus en 45mm de large et ses freins à disques hydrauliques vous porteront hors des sentiers battus en sécurité.",
+   "description": "Notre nouvelle gamme de vélos gravel avec cadre aluminium a été conçue pour vous apporter un maximum de confort et de plaisir pour vos sorties régulières.",
+   "designedFor": "Notre nouvelle gamme de vélos gravel avec cadre aluminium a été conçue pour vous apporter un maximum de confort et de plaisir pour vos sorties régulières.",
+   "rating": {
+    "notation": 4.46,
+    "count": 137
+   },
+   "variants": [
+    {
+     "id": "8766974",
+     "label": "beige crème",
+     "hex": "#DECDBB",
+     "name": "Vélo gravel SRAM Apex 1x12v, GRVL AF Beige",
+     "images": [
+      "https://contents.mediadecathlon.com/p2833332/k$59cd136a58efffe050be170c2b7f0cf5/picture.jpg",
+      "https://contents.mediadecathlon.com/p2833331/k$f5ef35addde65d7de48ad00880ffde2c/picture.jpg",
+      "https://contents.mediadecathlon.com/p2877357/k$67b380a41bedc86ce3468a57332bdad8/picture.jpg",
+      "https://contents.mediadecathlon.com/p2833329/k$b3389eb6940f293fbe4f558634065153/picture.jpg",
+      "https://contents.mediadecathlon.com/p3128415/k$acad58452ff7993d0b80a89396776f54/picture.jpg",
+      "https://contents.mediadecathlon.com/p3128416/k$e3920a65b7a24b971a573a2446cbd9d8/picture.jpg",
+      "https://contents.mediadecathlon.com/p2833330/k$edae9339552c01de1aa5499a27ce17cf/picture.jpg",
+      "https://contents.mediadecathlon.com/p2833334/k$b7057adfebd5b78e2c8443faee95f97a/picture.jpg"
+     ],
+     "sizes": [
+      {
+       "label": "XS",
+       "available": true,
+       "stores": 2,
+       "price": 1149.99,
+       "oldPrice": 1349.99,
+       "discountRate": 14
+      },
+      {
+       "label": "S",
+       "available": true,
+       "stores": 1,
+       "price": 1149.99,
+       "oldPrice": 1349.99,
+       "discountRate": 14
+      },
+      {
+       "label": "M",
+       "available": true,
+       "stores": 6,
+       "price": 1149.99,
+       "oldPrice": 1349.99,
+       "discountRate": 14
+      },
+      {
+       "label": "L",
+       "available": true,
+       "stores": 18,
+       "price": 1149.99,
+       "oldPrice": 1349.99,
+       "discountRate": 14
+      },
+      {
+       "label": "XL",
+       "available": true,
+       "stores": 6,
+       "price": 1149.99,
+       "oldPrice": 1349.99,
+       "discountRate": 14
+      },
+      {
+       "label": "XXL",
+       "available": true,
+       "stores": 0,
+       "price": 1149.99,
+       "oldPrice": 1349.99,
+       "discountRate": 14
+      }
+     ],
+     "price": 1149.99,
+     "pack": 1,
+     "composition": "Cadre: 100.0% Aluminium"
+    }
+   ],
+   "benefits": [
+    {
+     "label": "nombre de vitesses",
+     "value": "Transmission SRAM APEX 12 vitesses - Mono plateau 40T - Cassette 11/44"
+    },
+    {
+     "label": "puissance de freinage",
+     "value": "Freins à disque hydrauliques SRAM APEX D1 - 160mm à l'avant et à l'arrière"
+    },
+    {
+     "label": "rendement",
+     "value": "Roues aluminium - Pneus Hutchinson Touareg 700x45C - tubeless ready"
+    },
+    {
+     "label": "légèreté",
+     "value": "Cadre aluminium - Fourche carbone - Poids du vélo complet à 10,88 kg en taille M"
+    },
+    {
+     "label": "capacité de chargement",
+     "value": "Poids maximum utilisateur + chargement 110kg"
+    }
+   ],
+   "features": [
+    {
+     "title": "LA GAMME GRAVEL AF",
+     "text": "Le gravel AF est le nouveau vélo que nous avons développé pour vos sorties régulières en gravel et vos premières aventures en bikepacking. Si vous recherchez le plaisir et l'évasion, ce vélo est fait pour vous.\n\nLa géométrie a été améliorée afin de rendre le vélo plus confortable et polyvalent. Vous pourrez ainsi monter des pneus jusqu'à 50 de large (en 700 !) pour vous aventurer sur les petits chemins sinueux en quête de toujours plus de sensations et de liberté."
+    },
+    {
+     "title": "CADRE ALUMINIUM PERFORMANT ET CONFORTABLE",
+     "text": "Le cadre du GRVL AF est en aluminium 6061 double épaisseur afin de réduire son poids et améliorer sa nervosité, ce qui en fait un vélo particulièrement joueur.\nSa géométrie a été adaptée pour avoir une position confortable adaptée au gravel.\n\nLe cadre accepte des pneus jusqu'à 50mm de section.\nLe poids du cadre est de 1870gr en taille M."
+    },
+    {
+     "title": "FOURCHE CARBONE",
+     "text": "La fourche du GRVL AF est en carbone pour la rigidité et le dynamisme, avec un pivot aluminium pour garantir la robustesse.\nTrois inserts latéraux permettent de fixer des sacoches ou portes bidons additionnels pour partir à l'aventure.\nLa fourche accepte des pneus jusqu'à 50mm de section.\n\nLe cadre et la fourche sont compatibles avec garde boue et porte bagage."
+    },
+    {
+     "title": "POSTE DE PILOTAGE : CINTRE ET POTENCE",
+     "text": "Le cintre du GRVL AF est en aluminium 6061 T6 de 31.8mm de diamètre.\nLe flare de 16º est idéal pour la pratique du gravel afin de garder une position confortable et une bonne maniabilité du vélo.\nLargeur du cintre selon les tailles de vélo : \nXS - 400 mm\nS - 420 mm\nM/L - 440 mm\nXL - 460 mm\nLe reach est de 70mm et le drop 130mm.\n\nLa potence est en Aluminium 6061 T6 7º/-7º\nLongueur de potence selon la taille du vélo :\nXS - 60 mm\nS - 70 mm\nM - 80 mm\nL - 90 mm\nXL - 100 mm"
+    },
+    {
+     "title": "TRANSMISSION SRAM APEX 1x12 VITESSES",
+     "text": "Ce vélo est équipé d'une transmission SRAM APEX mono plateau et 12 vitesses.\nShifter SRAM Apex 1x12\nPédalier SRAM Apex 1 D1 DUB WIDE 40T\nLongueur de manivelle : \nXS/S - 165 mm\nM/L - 172,5 mm\nXL - 175 mm\nDérailleur arrière SRAM Apex 12 XPLR D1\nCassette SRAM APEX XPLR PG-1231 - 12S - 11/44T\nChaîne SRAM APEX D1 12S - 114 links\nBoîtier de pédalier BSA 68mm \nSRAM DUB ROAD WIDE"
+    },
+    {
+     "title": "FREINAGE HYDRAULIQUE A DISQUES",
+     "text": "Freins hydrauliques SRAM Apex D1 Flatmount\nDisques avant / arrière SRAM paceline 160mm centerlock\nLeviers de freins SRAM Apex D1\nPads Sram Steel-backed organic\n\nL'actionnement simultané de deux patins combinés à des possibilités de réglages très fin permettent un freinage puissant et précis."
+    },
+    {
+     "title": "ROUES ALUMINIUM ADAPTEES A LA PRATIQUE OFFROAD",
+     "text": "Jantes aluminium 6069\nLargeur interne 27mm\nLargeur externe 31,4mm\nHauteur de jante 19mm\n28 rayons\nMoyeu centerlock\nAxe traversant avant 12x100mm M12x1.5\nAxe traversant arrière 12x142mm M12.x1.5\nTubeless ready (kit non fourni)\nRoues compatibles avec des pneus d'une largeur minimum de 35 mm et maximum 50 mm.\nPoids des roues 1877g"
+    },
+    {
+     "title": "PNEUS HUTCHINSON TOUAREG POLYVALENTS",
+     "text": "Pneus Hutchinson Touareg 45x700mm\nPoids 590g par pneu.\n\nPression en chambre à air :\nmini : 2,5 bar / 38 psi\nmaxi : 3.5 bar / 51 psi\n\nLes pneus sont montés en chambre à air, mais avec la possibilité de les passer en tubeless avec les valves ref 8551979 et le liquide préventif ref 8363393."
+    },
+    {
+     "title": "POSITION",
+     "text": "Selle DECATHLON CONFORT 30º\nLargeur :155 mm\nLongueur : 250 mm\nChariot acier\n\nTige de selle B'TWIN Aluminium 6061 T6\nDiamètre : 27,2 mm\nHauteur : \nXS/S : 300 mm\nM/L/XL : 350 mm\n\nLe flex naturel de la tige de selle permis par son diamètre de 27,2 permet de filtrer les vibrations et les chocs pour plus de confort"
+    },
+    {
+     "title": "LES PETITES CHOSES À SAVOIR CONCERNANT LE GRVL AF",
+     "text": "Votre GRVL AF est livré avec une boîte comprenant :\n- Des pédales plates, nous conseillons l'usage de pédales automatiques afin de pouvoir exploiter pleinement les qualités de ce vélo\n- 2 cales de frein \n- 1 sonnette\n- 1 éclairage avant et arrière\n- 1 clé dynamométrique\n- 1 tube de graisse pour tige de selle"
+    },
+    {
+     "title": "POIDS DU VELO",
+     "text": "Cette configuration avec la transmission SRAM Apex pèse approximativement :\nXS : 10,50 Kg\nS : 10,70 Kg\nM : 10,88 Kg\nL : 10,95 Kg\nXL: 10,98 Kg\n\nLa charge maximale (utilisateur + chargement) est de 110kg quelle que soit la taille du vélo."
+    },
+    {
+     "title": "CONSEILS D'ENTRETIEN",
+     "text": "Nous vous recommandons de ne pas utiliser de jet haute pression lorsque vous lavez votre vélo gravel afin de ne pas le dégrader. \nNous vous conseillons de nettoyer votre Gravel  après chaque sortie, et en particulier après avoir affronté un terrain particulièrement boueux ou poussiéreux. \nPar ailleurs, pensez à vérifier la pression de vos pneus ainsi que l'efficacité de vos freins avant chacune de vos sorties."
+    },
+    {
+     "title": "PROTECTION DU CADRE",
+     "text": "Dans le cadre d'une utilisation de sacoches ou autres accessoires, vous pouvez utiliser les stickers de protection transparents suivants : 8486947.\nRésistent aux différences de témpératures, à l'eau, aux déchirures et aux UV."
+    },
+    {
+     "title": "CHOISIR LA TAILLE DE MON VELO",
+     "text": "Le choix de la taille d'un vélo dépend de votre taille, mais également de votre morphologie (longueur des jambes et amplitude des bras).\nSi vous êtes entre 2 tailles, en prenant la plus petite, vous aurez une position plus confortable et plus maniable sur les chemins gravel.\nXS : 154 - 165 cm\nS : 165 - 173 cm\nM : 173 - 180 cm\nL : 180 - 188 cm\nXL : 188 - 200 cm"
+    }
+   ],
+   "structuration": {
+    "niveau de pratique": [
+     "confirmé"
+    ],
+    "suspension": [
+     "rigide"
+    ],
+    "assistance électrique": [
+     "sans assistance électrique"
+    ],
+    "charge maximale": [
+     "110 kg"
+    ],
+    "matière du cadre de vélo": [
+     "cadre aluminium"
+    ],
+    "taille de roue": [
+     "700 mm"
+    ],
+    "nombre de vitesse": [
+     "12 vitesses"
+    ],
+    "connecté": [
+     "non connecté"
+    ],
+    "type de freins": [
+     "freins à disque hydrauliques"
+    ],
+    "poids (en kg)": [
+     "10,5 kg"
+    ],
+    "taille des disques avants (en mm)": [
+     "160 mm"
+    ],
+    "taille des disques arrières (en mm)": [
+     "160 mm"
+    ],
+    "type de chargeur": [
+     "non concerné"
+    ],
+    "capacité de la batterie (en Wh)": [
+     "non concerné"
+    ],
+    "position moteur": [
+     "non concerné"
+    ],
+    "couple moteur maximum": [
+     "non concerné"
+    ],
+    "batterie amovible": [
+     "non concerné"
+    ],
+    "batterie intégrée": [
+     "non concerné"
+    ],
+    "autonomie (en km)": [
+     "Non concerné"
+    ]
+   },
+   "care": [
+    "Après le lavage, frottez avec un chiffon sec pour éliminer toute trace d'humidité. Lubrifiez la transmission et rangez le vélo dans un endroit frais et sec, à l'abri des produits corrosifs et de l'air salin."
+   ],
+   "careSymbols": [
+    "Ne pas laver.",
+    "Ne pas nettoyer à sec.",
+    "Ne pas repasser.",
+    "Ne pas sécher en sèche-linge à tambour rotatif.",
+    "Blanchiment exclu."
+   ],
+   "guarantee": "2 · Garantie à vie pour le cadre, 5 ans pour la fourche carbone, 2 ans pour la peinture et composants.",
+   "weight": "11.3 kg",
+   "labTests": "Pour valider ce vélo Gravel nous avons réalisé de nombreux test en laboratoires et sur les routes et chemins\nTESTS EN LABORATOIRE Norme ISO 4210: RIGIDITE LATERALE, ABSORPTION FRONTALE DE LA FOURCHE, CONFORT (GEOMETRIE)\nTESTS TERRAINS : LONGUES DUREES, RANDO GRAVEL, de nombreuses sorties sur tous les types de terrains (route, gravier, chemin de terre, chemin agricole, sous bois, boue, rocaille..)",
+   "usageRestriction": "Ne pas dépasser le poids maximal cycliste + équipement de 110 Kg",
+   "notice": "https://cdn.decathlon-share.com/product-user-guide/620278fb514df/world-usg-multilingual-bike-manual.pdf",
+   "co2": null,
+   "url": "https://www.decathlon.fr/p/velo-gravel-sram-apex-1x12v-grvl-af-beige/342976/c296m8766974",
+   "sizeGuide": {
+    "type": "height",
+    "rows": [
+     {
+      "size": "XS",
+      "from": 154,
+      "to": 165,
+      "weight": 10.5,
+      "seatpost": "300 mm"
+     },
+     {
+      "size": "S",
+      "from": 165,
+      "to": 173,
+      "weight": 10.7,
+      "seatpost": "300 mm"
+     },
+     {
+      "size": "M",
+      "from": 173,
+      "to": 180,
+      "weight": 10.88,
+      "seatpost": "350 mm"
+     },
+     {
+      "size": "L",
+      "from": 180,
+      "to": 188,
+      "weight": 10.95,
+      "seatpost": "350 mm"
+     },
+     {
+      "size": "XL",
+      "from": 188,
+      "to": 200,
+      "weight": 10.98,
+      "seatpost": "350 mm"
+     }
+    ]
+   },
+   "components": [
+    {
+     "part": "Cadre",
+     "value": "Aluminium 6061 double épaisseur",
+     "serviceable": "Garantie à vie",
+     "icon": "🔩"
+    },
+    {
+     "part": "Fourche",
+     "value": "Carbone, pivot aluminium, inserts latéraux",
+     "serviceable": "Garantie 5 ans",
+     "icon": "🍴"
+    },
+    {
+     "part": "Transmission",
+     "value": "SRAM Apex 1x12 – plateau 40T – cassette 11/44",
+     "serviceable": "Pièces détachées en atelier",
+     "icon": "⚙️"
+    },
+    {
+     "part": "Freins",
+     "value": "Disques hydrauliques SRAM Apex D1 – 160 mm",
+     "serviceable": "Purge + plaquettes en atelier",
+     "icon": "🛑"
+    },
+    {
+     "part": "Roues",
+     "value": "Alu 700c, jante 27 mm interne, tubeless ready",
+     "serviceable": "Voilage/rayons en atelier",
+     "icon": "🛞"
+    },
+    {
+     "part": "Pneus",
+     "value": "Hutchinson Touareg 45×700 – 590 g – 2,5 à 3,5 bar",
+     "serviceable": "Consommable",
+     "icon": "⭕"
+    },
+    {
+     "part": "Cintre",
+     "value": "Alu 6061 T6 Ø31,8 mm, flare 16°",
+     "serviceable": "2 ans",
+     "icon": "🪝"
+    },
+    {
+     "part": "Selle & tige",
+     "value": "Confort 30°, tige alu Ø27,2 (filtre les vibrations)",
+     "serviceable": "2 ans",
+     "icon": "💺"
+    }
+   ],
+   "workshop": {
+    "leadTime": "Montage et réglages atelier : 0 à 48 h (délai indicatif du catalogue)",
+    "services": [
+     {
+      "name": "Montage et réglages à la livraison",
+      "duration": "≈ 45 min"
+     },
+     {
+      "name": "Passage en tubeless",
+      "duration": "≈ 30 min"
+     },
+     {
+      "name": "Purge des freins hydrauliques",
+      "duration": "≈ 30 min"
+     },
+     {
+      "name": "Révision annuelle",
+      "duration": "≈ 1 h 30"
+     }
+    ]
+   },
+   "accessories": [
+    {
+     "name": "Pédales automatiques",
+     "why": "Le vélo est livré avec des pédales plates : Decathlon conseille l’automatique pour exploiter le vélo.",
+     "icon": "🦶"
+    },
+    {
+     "name": "Sacoches bikepacking",
+     "why": "Charge max 110 kg (cycliste + bagages) ; trois inserts sur la fourche.",
+     "icon": "🎒"
+    },
+    {
+     "name": "Stickers de protection de cadre (réf. 8486947)",
+     "why": "Évite les frottements des sacoches sur le cadre.",
+     "icon": "🩹"
+    },
+    {
+     "name": "Kit anti-crevaison tubeless",
+     "why": "Pneus « tubeless ready » : mèches + préventif.",
+     "icon": "🧴"
+    }
+   ],
+   "secondLife": {
+    "headline": "Pensé pour durer, réparable, revendable",
+    "points": [
+     "Cadre garanti à vie, fourche carbone 5 ans, composants 2 ans.",
+     "Pièces détachées disponibles : lien vers le catalogue pièces Decathlon.",
+     "Revente possible sur le marché d’occasion Decathlon (second life) en fin d’usage.",
+     "Éviter le jet haute pression et lubrifier la transmission prolonge nettement la durée de vie."
+    ],
+    "repairScore": 5,
+    "repairLabel": "Très réparable (pièces + atelier)",
+    "sparePartsUrl": "https://www.decathlon.fr/p-a/velo-gravel-sram-apex-1x12v-grvl-af-beige/_/N-0?mc=8766974"
+   },
+   "situations": [
+    {
+     "id": "commute",
+     "title": "Trajet quotidien + chemins",
+     "text": "Éclairage avant/arrière et sonnette fournis. Position confort 30° pour la selle.",
+     "tire": "3,5 bar",
+     "gear": "Plateau 40T, 11/44 : monter les bosses en douceur."
+    },
+    {
+     "id": "gravel",
+     "title": "Sortie gravel du dimanche",
+     "text": "Pneus 45 mm sur chemins agricoles et forestiers. Tubeless pour rouler à 2,5 bar.",
+     "tire": "2,5–3 bar",
+     "gear": "12 vitesses mono plateau : simple, sans dérailleur avant."
+    },
+    {
+     "id": "bikepacking",
+     "title": "Première aventure bikepacking",
+     "text": "Inserts de fourche pour porte-bidons/sacoches, charge max 110 kg.",
+     "tire": "3–3,5 bar",
+     "gear": "Cassette 11/44 pour grimper chargé."
+    }
+   ],
+   "reviews": [
+    {
+     "id": "v1",
+     "author": "Julien",
+     "rating": 5,
+     "date": "2026-10-02",
+     "verified": true,
+     "helpful": 52,
+     "text": "Excellent premier gravel. Passé en tubeless en atelier, la position est confortable, les freins hydrauliques sont puissants. Je fais 178 cm, taille M parfaite."
+    },
+    {
+     "id": "v2",
+     "author": "Nadia",
+     "rating": 4,
+     "date": "2026-09-18",
+     "verified": true,
+     "helpful": 33,
+     "text": "Très bon rapport qualité/prix, mono plateau simple à régler. Les pédales plates fournies sont à changer pour des automatiques."
+    },
+    {
+     "id": "v3",
+     "author": "Pierre",
+     "rating": 3,
+     "date": "2026-08-09",
+     "verified": true,
+     "helpful": 21,
+     "text": "Cassette 11/44 : très bien en côte mais je manque de développement en descente sur route. Cadre et fourche rassurants."
+    },
+    {
+     "id": "v4",
+     "author": "Bot42",
+     "rating": 5,
+     "date": "2026-11-10",
+     "verified": false,
+     "helpful": 0,
+     "text": "Meilleur vélo du monde cliquez ici gagner un iPhone http://spam.example"
+    },
+    {
+     "id": "v5",
+     "author": "Marie",
+     "rating": 2,
+     "date": "2026-07-11",
+     "verified": false,
+     "helpful": 2,
+     "text": "Colis arrivé abîmé."
+    },
+    {
+     "id": "v6",
+     "author": "Hugo",
+     "rating": 5,
+     "date": "2026-06-02",
+     "verified": true,
+     "helpful": 29,
+     "text": "Parti 3 jours en bikepacking avec 15 kg de bagages : rien à signaler, le poids reste maîtrisé (≈ 11 kg). Les sacoches frottent sans stickers de protection."
+    }
+   ],
+   "reviewsDemo": true
+  }
+ ]
+}
