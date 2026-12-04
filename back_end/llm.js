@@ -21,7 +21,7 @@ const enabled = () => Boolean(PROVIDER);
 
 async function call(system, user, signal) {
   if (PROVIDER === 'groq') {
-    const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    const r = await fetch((process.env.GROQ_BASE_URL || 'https://api.groq.com/openai/v1') + '/chat/completions', {
       method: 'POST', signal,
       headers: { 'content-type': 'application/json', authorization: 'Bearer ' + GROQ_KEY },
       body: JSON.stringify({
@@ -44,8 +44,7 @@ async function call(system, user, signal) {
   return (data.content || []).map((c) => c.text || '').join('');
 }
 
-async function askJson(system, user) {
-  if (!PROVIDER) throw new Error('LLM désactivé (pas de clé)');
+async function once(system, user) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), TIMEOUT_MS);
   try {
@@ -55,6 +54,18 @@ async function askJson(system, user) {
     return JSON.parse(m[0]);
   } finally {
     clearTimeout(t);
+  }
+}
+
+// 2 tentatives (erreur réseau, délai dépassé, 429/5xx ou JSON invalide), avec une courte pause
+async function askJson(system, user) {
+  if (!PROVIDER) throw new Error('LLM désactivé (pas de clé)');
+  try {
+    return await once(system, user);
+  } catch (e) {
+    if (/HTTP 4(?!29)\d\d/.test(e.message)) throw e; // erreur définitive (clé, modèle…) : inutile de réessayer
+    await new Promise((r) => setTimeout(r, 800));
+    return once(system, user);
   }
 }
 

@@ -15,7 +15,7 @@ Sans clé, tout fonctionne en **mode dégradé** (règles locales), l'interface 
 1. **Interface variable** : `archetype` `everyday` (lots/couleurs, résistance, pointure) vs `technical` (onglets : géométrie, composants, atelier/dispo, terrain).
 2. **UX & écosystème** : guide des tailles intelligent, accessoires, seconde vie / réparabilité / CO₂, mises en situation.
 3. **Accessibilité** : navigation clavier, lien d'évitement, tablist ARIA, contrastes, lecture épurée, taille du texte, police facile, synthèse vocale.
-4. **IA contextuelle** : fiche reformulée débutant/expert + glossaire, tri des avis expliqué (spam, hors-sujet), avec repli sans IA. Un appel IA par (produit, niveau), mis en cache.
+4. **IA contextuelle (Groq)** : fiche reformulée débutant/expert (résumé, conseils, glossaire), tri des avis expliqué avec synthèse points forts / réserves, et questions libres répondues uniquement à partir de la fiche. Sans clé, la fiche officielle reste affichée sans les blocs IA.
 
 ## Données
 `back_end/data/products.json` est généré depuis les JSON du défi par `back_end/scripts/build-data.py`.

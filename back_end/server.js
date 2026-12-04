@@ -90,6 +90,16 @@ app.post('/api/products/:id/reviews', (req, res) => {
   res.status(201).json(review);
 });
 
+app.post('/api/products/:id/ask', async (req, res) => {
+  const p = find(req.params.id);
+  if (!p) return res.status(404).json({ error: 'Produit inconnu' });
+  if (!llm.enabled()) return res.status(503).json({ error: 'IA non configurée' });
+  const q = String(req.body?.question ?? '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  if (q.length < 3) return res.status(400).json({ error: 'Posez une question plus complète.' });
+  try { res.json(await smart.ask(p, q)); }
+  catch (e) { console.warn('[IA] question :', e.message); res.status(502).json({ error: 'L’IA est momentanément indisponible, réessayez.' }); }
+});
+
 const PORT = process.env.PORT || 3000;
 if (require.main === module) app.listen(PORT, () => console.log(`API caméléon sur :${PORT} (IA ${llm.enabled() ? 'ON' : 'OFF - mode repli'})`));
 module.exports = app;

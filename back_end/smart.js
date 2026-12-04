@@ -41,29 +41,33 @@ function fallbackAdapt(product, level) {
     level, mode: 'fallback', model: null, summary, bullets,
     glossary: beginner ? glossaryFor(product) : [],
     deepDive: beginner ? [] : product.features.slice(0, 8).map((f) => ({ title: f.title, text: f.text })),
-    notice: 'Version générée sans IA (règles locales).',
+    tips: [], notice: '',
   };
 }
 
-const SYSTEM = `Tu es l'assistant de fiche produit Decathlon. Réponds UNIQUEMENT par un objet JSON.
-Règles : n'utilise QUE les faits fournis dans PRODUIT ; n'invente aucune caractéristique ; si une info manque dis-le.
-Format : {"summary": string (2-3 phrases), "bullets": string[] (4-6), "glossary": [{"term":string,"def":string}] (max 5), "caveat": string (une limite ou incertitude honnête)}.
-Niveau "debutant": vocabulaire simple, bénéfices concrets, jargon expliqué. Niveau "expert": précis, chiffré, vocabulaire technique.`;
+const SYSTEM = `Tu es l'assistant de fiche produit Decathlon : un conseiller vendeur passionné de sport, clair et honnête.
+Règles strictes : utilise UNIQUEMENT les faits fournis dans PRODUIT ; n'invente ni chiffre, ni caractéristique, ni promesse ; si une info manque, dis-le dans "caveat". Écris en français, sans emoji, sans jargon marketing.
+Réponds par un objet JSON : {"summary": string (2-3 phrases personnalisées au niveau), "bullets": string[] (4 à 6 bénéfices concrets), "tips": string[] (2 à 3 conseils d'usage ou d'entretien tirés des faits), "glossary": [{"term":string,"def":string}] (max 5 termes réellement présents dans la fiche), "caveat": string (une limite ou incertitude honnête)}.
+Niveau "debutant": vocabulaire simple, phrases courtes, bénéfices concrets dans la vie réelle, jargon toujours expliqué, ton rassurant.
+Niveau "expert": précis, chiffré, vocabulaire technique, compromis et cas d'usage, pas d'explication des bases.`;
 
 async function adapt(product, level) {
   const base = fallbackAdapt(product, level);
   if (!llm.enabled()) return base;
   try {
-    const facts = { nom: product.name, marque: product.brand, accroche: product.tagline, benefices: product.benefits,
-      caracteristiques: product.features.slice(0, 8), poids: product.weight, composition: product.variants[0].composition };
+    const facts = { nom: product.name, marque: product.brand, sport: product.sport, accroche: product.tagline, concu_pour: product.designedFor,
+      benefices: product.benefits, caracteristiques: product.features.slice(0, 10), composants: (product.components || []).slice(0, 10),
+      entretien: (product.care || []).slice(0, 5), garantie: product.guarantee, restriction: product.usageRestriction,
+      poids: product.weight, composition: product.variants[0].composition, tailles: product.variants[0].sizes.map((x) => x.label) };
     const out = await llm.askJson(SYSTEM, `NIVEAU: ${level}\nPRODUIT: ${JSON.stringify(facts)}`);
     return { ...base, mode: 'ai', model: llm.MODEL, summary: String(out.summary || base.summary),
       bullets: Array.isArray(out.bullets) && out.bullets.length ? out.bullets.map(String).slice(0, 6) : base.bullets,
-      glossary: Array.isArray(out.glossary) ? out.glossary.slice(0, 5) : base.glossary,
+      glossary: Array.isArray(out.glossary) ? out.glossary.filter((g) => g && g.term && g.def).slice(0, 5) : base.glossary,
+      tips: Array.isArray(out.tips) ? out.tips.map(String).slice(0, 3) : [],
       notice: out.caveat ? String(out.caveat) : 'Reformulé par IA à partir de la fiche officielle ; vérifiez les chiffres.' };
   } catch (e) {
     console.warn('[IA] reformulation en repli :', e.message);
-    return { ...base, notice: 'IA indisponible : version sans IA affichée.' };
+    return base;
   }
 }
 
@@ -96,17 +100,30 @@ async function sortReviews(product, profile) {
   const base = { mode: 'fallback', model: null, reviews: fallbackReviews(product.reviews, profile) };
   if (!llm.enabled()) return base;
   try {
-    const sys = `Tu tries des avis clients. Réponds UNIQUEMENT en JSON : {"ranking":[{"id":string,"score":number 0-10,"reason":string courte}]}. Pénalise spam, hors-sujet (livraison), avis vides. Favorise les avis utiles pour un profil ${profile}.`;
+    const sys = `Tu tries des avis clients. Réponds UNIQUEMENT en JSON : {"ranking":[{"id":string,"score":number 0-10,"reason":string courte en français}],"insight":{"verdict":string (1-2 phrases neutres résumant ce que disent les clients),"pros":string[] (2 à 3 points forts),"cons":string[] (0 à 3 points faibles ou réserves)}}. Pénalise spam, publicité, hors-sujet (livraison, SAV), avis vides ou trop courts. Favorise les avis précis, détaillés et utiles pour un profil ${profile === 'debutant' ? 'débutant' : 'expert'}. Les résumés ne s'appuient que sur les avis fournis (ignore les spams).`;
     const out = await llm.askJson(sys, JSON.stringify(product.reviews.map(({ id, rating, text, verified }) => ({ id, rating, text, verified }))));
     const by = new Map((out.ranking || []).map((x) => [x.id, x]));
     const merged = base.reviews.map((r) => { const a = by.get(r.id);
       return a && r.flag !== 'spam' ? { ...r, score: Number(a.score), reasons: [String(a.reason)] } : r; })
       .sort((a, b) => b.score - a.score);
-    return { mode: 'ai', model: llm.MODEL, reviews: merged };
+    const ins = out.insight || {};
+    const insight = ins.verdict ? { verdict: String(ins.verdict), pros: (ins.pros || []).map(String).slice(0, 3), cons: (ins.cons || []).map(String).slice(0, 3) } : null;
+    return { mode: 'ai', model: llm.MODEL, reviews: merged, insight };
   } catch (e) {
     console.warn('[IA] tri des avis en repli :', e.message);
     return base;
   }
 }
 
-module.exports = { adapt, sortReviews, fallbackAdapt };
+// ---- Question libre, répondue uniquement à partir de la fiche ----
+async function ask(product, question) {
+  const facts = JSON.stringify({ nom: product.name, accroche: product.tagline, benefices: product.benefits, caracteristiques: product.features,
+    composants: product.components, entretien: product.care, garantie: product.guarantee, restriction: product.usageRestriction,
+    poids: product.weight, atelier: product.workshop, situations: product.situations,
+    tailles: product.variants.map((v) => ({ coloris: v.label, prix: v.price, tailles: v.sizes.map((s) => `${s.label}:${s.available ? 'dispo' : 'indispo'}`) })) }).slice(0, 7000);
+  const sys = `Tu es le conseiller Decathlon de cette fiche. Réponds en français, en 2 à 4 phrases, en t'appuyant UNIQUEMENT sur PRODUIT. Si la fiche ne permet pas de répondre, dis-le honnêtement et conseille de demander en magasin. Réponds en JSON : {"answer": string, "grounded": boolean (true si la réponse s'appuie sur la fiche)}.`;
+  const out = await llm.askJson(sys, `PRODUIT: ${facts}\nQUESTION: ${question}`);
+  return { answer: String(out.answer || '').slice(0, 900), grounded: out.grounded !== false, model: llm.MODEL };
+}
+
+module.exports = { adapt, sortReviews, fallbackAdapt, ask };

@@ -141,3 +141,18 @@ html.contrast .hero { background:#00466b; }
 html.contrast .panel,html.contrast .card,html.contrast .buy { box-shadow:none; border:2px solid #000; }
 html.calm body { background:var(--bg); } html.calm .hero { background:transparent; color:var(--ink); box-shadow:none; padding:1rem 0; } html.calm .hero h1,html.calm .hero .lead { color:var(--ink); }
 html.calm .buy { box-shadow:none; border:0; padding:0; }
+
+/* ====== Partie IA ====== */
+.panel.ai { border-color:color-mix(in srgb,var(--accent) 40%,var(--line)); background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface) 55%); }
+.badge.ai { background:linear-gradient(90deg,#e6f6ec,#e3f1fb); border-color:#3a9b5c; font-weight:600; }
+.skeleton { color:var(--muted); animation:pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity:.45; } }
+.summary { font-size:1.08rem; }
+.tips { background:color-mix(in srgb,var(--accent) 8%,transparent); border-radius:12px; padding:.2rem 1rem .5rem; } .tips h3 { margin:.6rem 0 .2rem; font-size:1rem; }
+.ask { margin-top:1rem; padding-top:1rem; border-top:1px dashed var(--line); }
+.ask-row { display:flex; gap:.5rem; margin:.4rem 0; } .ask-row input { flex:1; min-width:0; }
+.ask-row button { font:inherit; font-weight:700; border:0; border-radius:12px; padding:.5rem 1.1rem; background:var(--accent); color:#fff; } .ask-row button:disabled { opacity:.45; }
+.answer { background:var(--surface); border-left:4px solid var(--accent); padding:.6rem .9rem; border-radius:8px; margin:.5rem 0; white-space:pre-line; }
+.insight { background:color-mix(in srgb,var(--accent) 7%,var(--surface)); border:1px solid var(--line); border-radius:14px; padding:.2rem 1rem .8rem; margin:.8rem 0; }
+.pc { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.6rem; } .pc ul { margin:0; padding-left:1.2rem; }
+.pros li::marker { content:"👍 "; } .cons li::marker { content:"⚠️ "; }

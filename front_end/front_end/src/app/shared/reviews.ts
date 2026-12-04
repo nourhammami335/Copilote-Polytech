@@ -1,7 +1,7 @@
-import { Component, inject, input, signal, effect } from '@angular/core';
+import { Component, inject, input, signal, effect, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../api.service';
-import { Level, Review } from '../models';
+import { Level, Review, SortedReviews } from '../models';
 
 @Component({
   selector: 'app-reviews',
@@ -15,7 +15,16 @@ import { Level, Review } from '../models';
         <label><input type="radio" name="prof" [checked]="profile() === 'expert'" (change)="set('expert')" /> Expert</label>
         <label><input type="radio" name="prof" [checked]="profile() === 'brut'" (change)="raw()" /> Ordre d'origine</label>
       </fieldset>
-      <p class="badge" [class.ai]="mode() === 'ai'">{{ info() }}</p>
+      @if (mode() === 'ai' && profile() !== 'brut') { <p class="badge ai">{{ info() }}</p> }
+      @if (insight(); as i) {
+        <div class="insight" aria-label="Synthèse des avis par l'IA">
+          <p><strong>✨ Ce que disent les clients</strong><br />{{ i.verdict }}</p>
+          <div class="pc">
+            @if (i.pros.length) { <ul class="pros" aria-label="Points forts">@for (x of i.pros; track x) { <li>{{ x }}</li> }</ul> }
+            @if (i.cons.length) { <ul class="cons" aria-label="Réserves">@for (x of i.cons; track x) { <li>{{ x }}</li> }</ul> }
+          </div>
+        </div>
+      }
       <ol class="reviews" aria-live="polite">
         @for (r of list(); track r.id) {
           <li [class.dim]="r.flag">
@@ -48,18 +57,20 @@ import { Level, Review } from '../models';
     </section>
   `,
 })
-export class Reviews {
+export class Reviews implements OnInit {
   id = input.required<string>();
   original = input.required<Review[]>();
-  profile = signal<Level | 'brut'>('brut');
+  profile = signal<Level | 'brut'>('debutant');
+  insight = signal<SortedReviews['insight']>(null);
   list = signal<Review[]>([]);
   mode = signal<'ai' | 'fallback'>('fallback');
-  info = signal('Ordre d’origine, aucun tri appliqué.');
+  info = signal('');
   all = signal<Review[]>([]);
   author = ''; rating = 5; text = ''; website = '';
   sending = signal(false); msg = signal(''); isError = signal(false);
   private api = inject(ApiService);
   constructor() { effect(() => { this.all.set(this.original()); this.list.set(this.original()); }); }
+  ngOnInit() { this.set('debutant'); }
   submit() {
     this.sending.set(true); this.msg.set(''); this.isError.set(false);
     this.api.addReview(this.id(), { author: this.author, rating: this.rating, text: this.text, website: this.website }).subscribe({
@@ -72,13 +83,13 @@ export class Reviews {
       error: (e) => { this.sending.set(false); this.isError.set(true); this.msg.set(e?.error?.error || 'Envoi impossible, réessayez.'); },
     });
   }
-  raw() { this.profile.set('brut'); this.list.set(this.all()); this.info.set('Ordre d’origine, aucun tri appliqué.'); }
+  raw() { this.profile.set('brut'); this.insight.set(null); this.list.set(this.all()); this.info.set(''); }
   set(p: Level) {
     this.profile.set(p);
     this.api.sortReviews(this.id(), p).subscribe({
-      next: (r) => { this.list.set(r.reviews); this.mode.set(r.mode);
-        this.info.set(r.mode === 'ai' ? `Trié par IA (${r.model}) – raisons affichées` : 'Trié par règles locales (sans IA) – raisons affichées'); },
-      error: () => { this.raw(); this.info.set('Tri indisponible : ordre d’origine affiché.'); },
+      next: (r) => { this.list.set(r.reviews); this.mode.set(r.mode); this.insight.set(r.insight ?? null);
+        this.info.set(r.mode === 'ai' ? `✨ Trié par IA · ${r.model}` : ''); },
+      error: () => { this.list.set(this.all()); this.insight.set(null); this.mode.set('fallback'); this.info.set(''); },
     });
   }
 }

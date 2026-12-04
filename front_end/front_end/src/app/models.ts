@@ -33,6 +33,7 @@ export interface Product {
 }
 export interface Adapted {
   level: Level; mode: 'ai' | 'fallback'; model: string | null; summary: string; bullets: string[];
-  glossary: { term: string; def: string }[]; deepDive: { title: string; text: string }[]; notice: string;
+  glossary: { term: string; def: string }[]; deepDive: { title: string; text: string }[]; tips?: string[]; notice: string;
 }
-export interface SortedReviews { mode: 'ai' | 'fallback'; model: string | null; reviews: Review[] }
+export interface SortedReviews { mode: 'ai' | 'fallback'; model: string | null; reviews: Review[]; insight?: { verdict: string; pros: string[]; cons: string[] } | null }
+export interface Answer { answer: string; grounded: boolean; model: string }
