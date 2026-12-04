@@ -1,4 +1,4 @@
-# Description Produit Caméléon – Nuit de l'Info 2026 × Decathlon
+# decathlon-smart-description – Description Produit Caméléon (Nuit de l'Info 2026 × Decathlon)
 
 Fiche produit dont l'interface, le discours et les fonctions changent selon l'article
 (chaussettes RS 100 vs vélo gravel Van Rysel GRVL AF).
