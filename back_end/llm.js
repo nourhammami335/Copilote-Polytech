@@ -1,5 +1,5 @@
 // Appel LLM côté serveur uniquement : la clé ne quitte jamais le back.
-// Fournisseur : Groq (API compatible OpenAI) si GROQ_API_KEY, sinon Anthropic si ANTHROPIC_API_KEY.
+// Fournisseur : Groq (API compatible OpenAI), activé si GROQ_API_KEY est défini.
 const fs = require('fs');
 const path = require('path');
 
@@ -12,9 +12,8 @@ try {
 } catch { /* pas de .env */ }
 
 const GROQ_KEY = process.env.GROQ_API_KEY;
-const ANTHROPIC_KEY = process.env.ANTHROPIC_API_KEY;
-const PROVIDER = GROQ_KEY ? 'groq' : ANTHROPIC_KEY ? 'anthropic' : null;
-const MODEL = process.env.LLM_MODEL || (PROVIDER === 'groq' ? 'llama-3.3-70b-versatile' : 'claude-haiku-5-5');
+const PROVIDER = GROQ_KEY ? 'groq' : null;
+const MODEL = process.env.LLM_MODEL || 'llama-3.3-70b-versatile';
 const TIMEOUT_MS = Number(process.env.LLM_TIMEOUT_MS || 15000);
 
 const enabled = () => Boolean(PROVIDER);
@@ -34,14 +33,7 @@ async function call(system, user, signal) {
     const data = await r.json();
     return data.choices?.[0]?.message?.content || '';
   }
-  const r = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST', signal,
-    headers: { 'content-type': 'application/json', 'x-api-key': ANTHROPIC_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: MODEL, max_tokens: 1200, system, messages: [{ role: 'user', content: user }] }),
-  });
-  if (!r.ok) throw new Error('LLM HTTP ' + r.status);
-  const data = await r.json();
-  return (data.content || []).map((c) => c.text || '').join('');
+  throw new Error('Aucun fournisseur LLM configuré');
 }
 
 async function once(system, user) {
