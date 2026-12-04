@@ -1,0 +1,112 @@
+<nav aria-label="Fil d'Ariane"><a routerLink="/">← Tous les produits</a></nav>
+@if (error()) { <p class="notice" role="alert">Produit introuvable ou API indisponible.</p> }
+@if (p(); as p) {
+@if (v(); as v) {
+<article class="product" [attr.data-archetype]="p.archetype">
+  <header class="pheader">
+    <p class="tag">{{ p.archetype === 'technical' ? 'Équipement technique' : 'Produit du quotidien' }} · {{ p.brand }} · {{ p.sport }}</p>
+    <h1>{{ p.name }}</h1>
+    <p class="lead">{{ p.tagline }}</p>
+    <p class="meta"><span aria-label="Note {{ p.rating.notation }} sur 5">★ {{ p.rating.notation }}</span> · {{ p.rating.count }} avis</p>
+  </header>
+
+  <div class="top">
+    <section class="gallery" aria-label="Photos du produit">
+      <img class="main" [src]="v.images[imgIdx()]" [alt]="v.name + ', photo ' + (imgIdx() + 1) + ' sur ' + v.images.length" width="560" height="560" />
+      <ul class="thumbs">@for (u of v.images; track u; let i = $index) {
+        <li><button type="button" (click)="imgIdx.set(i)" [attr.aria-label]="'Voir la photo ' + (i + 1)" [attr.aria-current]="i === imgIdx()"><img [src]="u" alt="" width="64" height="64" loading="lazy" /></button></li> }
+      </ul>
+    </section>
+
+    <section class="buy" aria-label="Choix et achat">
+      <fieldset>
+        <legend>Couleur : <strong>{{ v.label }}</strong>{{ p.variants.length > 1 ? ' – lot de ' + v.pack : '' }}</legend>
+        <div class="swatches">@for (x of p.variants; track x.id; let i = $index) {
+          <button type="button" class="sw" [style.--c]="x.hex" [attr.aria-pressed]="i === vIdx()" (click)="pickVariant(i)" [attr.aria-label]="x.label + ', ' + (x.price | number:'1.0-2':'fr') + ' euros'"></button> }
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>{{ p.archetype === 'technical' ? 'Taille du cadre' : 'Pointure' }}</legend>
+        <div class="sizes">@for (s of v.sizes; track s.label) {
+          <button type="button" class="chip-btn" [attr.aria-pressed]="size() === s.label" [class.out]="!s.available" (click)="size.set(s.label)">
+            {{ s.label }}<span class="sr-only">{{ s.available ? ', disponible' : ', indisponible' }}</span></button> }
+        </div>
+      </fieldset>
+
+      <p class="price">
+        <strong>{{ (stockOf(size() ?? '')?.price ?? v.price) | currency:'EUR':'symbol':'1.0-2':'fr' }}</strong>
+        @if (v.sizes[0].oldPrice) { <s>{{ v.sizes[0].oldPrice | currency:'EUR':'symbol':'1.0-2':'fr' }}</s> <span class="chip">−{{ v.sizes[0].discountRate }} %</span> }
+        @if (p.archetype === 'everyday') { <span class="hint"> · {{ (v.price / v.pack) | currency:'EUR':'symbol':'1.2-2':'fr' }} la paire</span> }
+      </p>
+      <p aria-live="polite" class="stock">
+        @if (size(); as sz) {
+          @if (stockOf(sz); as st) { {{ st.available ? '✅ Disponible' + (st.stores ? ' dans ' + st.stores + ' magasin(s)' : ' en ligne') : '⛔ Indisponible dans cette taille' }} }
+        } @else { Choisissez une taille pour voir la disponibilité. }
+      </p>
+      <p><a class="btn" [href]="p.url" target="_blank" rel="noopener">Voir sur decathlon.fr (nouvel onglet)</a></p>
+      @if (prefs.canSpeak) {
+        <button type="button" class="btn ghost" (click)="toggleSpeech()" [attr.aria-pressed]="prefs.speaking()">
+          {{ prefs.speaking() ? '⏹ Arrêter la lecture' : '🔊 Écouter la fiche' }}</button>
+      }
+    </section>
+  </div>
+
+  <app-ai-panel [id]="p.id" />
+
+  @switch (p.archetype) {
+    @case ('everyday') {
+      <section class="panel" aria-labelledby="dur-h">
+        <h2 id="dur-h">Résistance & confort en un coup d'œil</h2>
+        <ul class="dur">@for (d of p.durability; track d.label) {
+          <li><span>{{ d.label }}</span><span class="dots" role="img" [attr.aria-label]="d.score + ' sur 5'">@for (b of bars(d.score); track $index) { <i [class.on]="b"></i> }</span><small>{{ d.why }}</small></li> }
+        </ul>
+        @if (p.packs?.length) { <p class="hint">📦 {{ p.packs![0].label }} — {{ p.packs![0].hint }}</p> }
+      </section>
+      <app-size-guide [product]="p" />
+      <section class="panel" data-extra aria-labelledby="sit-h">
+        <h2 id="sit-h">Sur le terrain</h2>
+        <ul class="cols">@for (s of p.situations; track s.title) { <li><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li> }</ul>
+      </section>
+    }
+    @case ('technical') {
+      <section class="panel tabs" aria-labelledby="tech-h">
+        <h2 id="tech-h">Fiche technique interactive</h2>
+        <div role="tablist" aria-label="Sections techniques" (keydown)="onTabKey($event)">
+          @for (t of tabs; track t; let i = $index) {
+            <button role="tab" type="button" [id]="'tab-' + i" [attr.aria-selected]="tab() === i" [attr.aria-controls]="'pan-' + i" [tabindex]="tab() === i ? 0 : -1" (click)="tab.set(i)">{{ t }}</button> }
+        </div>
+        <div role="tabpanel" [id]="'pan-' + tab()" [attr.aria-labelledby]="'tab-' + tab()" tabindex="0">
+          @switch (tab()) {
+            @case (0) { <app-size-guide [product]="p" />
+              <p class="hint">Géométrie complète et tableau de cotes : voir la <a [href]="p.notice" target="_blank" rel="noopener">notice constructeur (PDF)</a>. Seules les tailles/poids/hauteurs de tige sont dans nos données.</p> }
+            @case (1) { <ul class="spec">@for (c of p.components; track c.part) {
+              <li><span aria-hidden="true">{{ c.icon }}</span><div><strong>{{ c.part }}</strong><p>{{ c.value }}</p><small>{{ c.serviceable }}</small></div></li> }</ul> }
+            @case (2) { <p class="lead">{{ p.workshop?.leadTime }}</p>
+              <table><caption class="sr-only">Stock par taille</caption><thead><tr><th scope="col">Taille</th><th scope="col">Stock</th><th scope="col">Magasins</th></tr></thead>
+                <tbody>@for (s of v.sizes; track s.label) { <tr><th scope="row">{{ s.label }}</th><td>{{ s.available ? 'Disponible' : 'Indisponible' }}</td><td>{{ s.stores }}</td></tr> }</tbody></table>
+              <h3>Services atelier</h3>
+              <ul>@for (s of p.workshop?.services; track s.name) { <li>{{ s.name }} — {{ s.duration }}</li> }</ul>
+              <p class="limit">Durées d'atelier indicatives (données de démonstration) ; stocks issus du JSON fourni.</p> }
+            @case (3) { <fieldset class="seg"><legend>Choisissez votre sortie</legend>
+                @for (s of p.situations; track s.title; let i = $index) { <label><input type="radio" name="sit" [checked]="sit() === i" (change)="sit.set(i)" /> {{ s.title }}</label> }</fieldset>
+              @if (p.situations[sit()]; as s) { <div class="sit" aria-live="polite"><p>{{ s.text }}</p><p>🛞 Pression conseillée : <strong>{{ s.tire }}</strong></p><p>⚙️ {{ s.gear }}</p></div> }
+              @if (p.usageRestriction) { <p class="limit">⚠️ {{ p.usageRestriction }}</p> } }
+          }
+        </div>
+      </section>
+    }
+  }
+
+  <app-accessories [p]="p" />
+  <app-second-life [p]="p" />
+  <app-reviews [id]="p.id" [original]="p.reviews" />
+
+  <section class="panel" data-extra aria-labelledby="care-h">
+    <h2 id="care-h">Entretien, garantie & tests</h2>
+    <p><strong>Garantie :</strong> {{ p.guarantee }}</p>
+    <ul>@for (c of p.care; track c) { <li>{{ c }}</li> }</ul>
+    <details><summary>Tests réalisés</summary><p class="pre">{{ p.labTests }}</p></details>
+  </section>
+</article>
+}}
