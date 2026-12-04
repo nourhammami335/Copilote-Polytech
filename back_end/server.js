@@ -8,6 +8,7 @@ const smart = require('./smart');
 const llm = require('./llm');
 
 const app = express();
+app.set('trust proxy', true); // derrière le proxy de l'hébergeur (Render) : vraie IP des visiteurs
 app.use(cors({ origin: process.env.CORS_ORIGIN || true }));
 app.use(express.json({ limit: '10kb' }));
 
