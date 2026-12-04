@@ -1,3 +1,6 @@
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
 const express = require('express');
 const cors = require('cors');
 const { products } = require('./data/products.json');
@@ -18,7 +21,19 @@ app.use('/api', (req, res, next) => {
   next();
 });
 
-const find = (id) => products.find((p) => p.id === id);
+// ---- Avis des utilisateurs : persistés dans data/user-reviews.json (ignoré par git) ----
+const REVIEWS_FILE = process.env.REVIEWS_FILE || path.join(__dirname, 'data', 'user-reviews.json');
+let userReviews = {};
+try { userReviews = JSON.parse(fs.readFileSync(REVIEWS_FILE, 'utf8')); } catch { /* aucun avis pour l'instant */ }
+const saveReviews = () => fs.writeFileSync(REVIEWS_FILE, JSON.stringify(userReviews, null, 1));
+const base = (id) => products.find((p) => p.id === id);
+// produit + avis de démonstration + avis réels des utilisateurs (les plus récents d'abord)
+const find = (id) => {
+  const p = base(id);
+  return p && { ...p, reviews: [...(userReviews[id] || []).slice().reverse(), ...p.reviews] };
+};
+const postLog = new Map(); // anti-abus : 5 avis / heure / IP
+
 const LEVELS = ['debutant', 'expert'];
 const cache = new Map(); // un appel IA par (produit, niveau) puis réutilisé
 
@@ -49,6 +64,28 @@ app.post('/api/products/:id/reviews/sort', async (req, res) => {
   const key = `rev:${p.id}:${profile}`;
   if (!cache.has(key)) cache.set(key, await smart.sortReviews(p, profile));
   res.json(cache.get(key));
+});
+
+app.post('/api/products/:id/reviews', (req, res) => {
+  if (!base(req.params.id)) return res.status(404).json({ error: 'Produit inconnu' });
+  const b = req.body || {};
+  if (b.website) return res.status(201).json({ ok: true }); // champ piège anti-robot : on fait semblant
+  const clean = (v, n) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+  const author = clean(b.author, 40) || 'Anonyme';
+  const text = clean(b.text, 1000);
+  const rating = Math.round(Number(b.rating));
+  if (!(rating >= 1 && rating <= 5)) return res.status(400).json({ error: 'La note doit être comprise entre 1 et 5.' });
+  if (text.length < 15) return res.status(400).json({ error: 'Votre avis doit contenir au moins 15 caractères.' });
+  const now = Date.now();
+  const log = (postLog.get(req.ip) || []).filter((t) => now - t < 3600000);
+  if (log.length >= 5) return res.status(429).json({ error: 'Trop d’avis envoyés, réessayez plus tard.' });
+  log.push(now); postLog.set(req.ip, log);
+  const review = { id: 'u' + crypto.randomBytes(5).toString('hex'), author, rating, date: new Date().toISOString().slice(0, 10),
+    verified: false, helpful: 0, text, user: true };
+  (userReviews[req.params.id] ||= []).push(review);
+  saveReviews();
+  for (const k of [...cache.keys()]) if (k.startsWith(`rev:${req.params.id}:`)) cache.delete(k); // le tri doit inclure le nouvel avis
+  res.status(201).json(review);
 });
 
 const PORT = process.env.PORT || 3000;

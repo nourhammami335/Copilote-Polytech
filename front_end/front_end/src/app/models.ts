@@ -11,7 +11,7 @@ export interface Variant {
   price: number; pack: number; composition?: string;
 }
 export interface Review {
-  id: string; author: string; rating: number; date: string; verified: boolean; helpful: number; text: string;
+  id: string; author: string; rating: number; date: string; verified: boolean; helpful: number; text: string; user?: boolean;
   score?: number; reasons?: string[]; flag?: 'spam' | 'offtopic' | null;
 }
 export interface Product {
