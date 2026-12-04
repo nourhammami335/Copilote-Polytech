@@ -78,6 +78,9 @@ app.post('/api/products/:id/reviews', (req, res) => {
   const rating = Math.round(Number(b.rating));
   if (!(rating >= 1 && rating <= 5)) return res.status(400).json({ error: 'La note doit être comprise entre 1 et 5.' });
   if (text.length < 15) return res.status(400).json({ error: 'Votre avis doit contenir au moins 15 caractères.' });
+  if (/https?:\/\/|www\./i.test(text)) return res.status(400).json({ error: 'Les liens ne sont pas autorisés dans un avis.' });
+  const last = (userReviews[req.params.id] || []).slice(-20);
+  if (last.some((r) => r.text.toLowerCase() === text.toLowerCase())) return res.status(409).json({ error: 'Cet avis a déjà été publié.' });
   const now = Date.now();
   const log = (postLog.get(req.ip) || []).filter((t) => now - t < 3600000);
   if (log.length >= 5) return res.status(429).json({ error: 'Trop d’avis envoyés, réessayez plus tard.' });

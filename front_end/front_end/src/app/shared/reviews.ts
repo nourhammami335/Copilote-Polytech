@@ -27,7 +27,7 @@ import { Level, Review, SortedReviews } from '../models';
       }
       <ol class="reviews" aria-live="polite">
         @for (r of list(); track r.id) {
-          <li [class.dim]="r.flag">
+          <li [class.dim]="r.flag" [class.fresh]="r.id === lastId()">
             <p><strong>{{ r.author }}</strong> · <span aria-label="Note {{ r.rating }} sur 5">{{ '★'.repeat(r.rating) }}</span>
               @if (r.verified) { <span class="chip">Achat vérifié</span> }
               @if (r.user) { <span class="chip">Avis d’un utilisateur</span> }
@@ -38,22 +38,48 @@ import { Level, Review, SortedReviews } from '../models';
           </li>
         }
       </ol>
-      <form class="panel" (ngSubmit)="submit()" aria-labelledby="new-h" #f="ngForm">
+      <form class="rform" (ngSubmit)="submit()" novalidate aria-labelledby="new-h">
         <h3 id="new-h">Donnez votre avis</h3>
-        <p><label>Votre prénom <input name="author" [(ngModel)]="author" maxlength="40" autocomplete="given-name" /></label></p>
-        <fieldset class="seg">
-          <legend>Votre note</legend>
-          @for (n of [1,2,3,4,5]; track n) {
-            <label><input type="radio" name="rating" [value]="n" [(ngModel)]="rating" /> {{ n }} ★</label>
-          }
+        <p class="hint">Partagez votre expérience : elle aidera les autres sportifs. Les champs marqués d'une étoile (*) sont obligatoires.</p>
+
+        <div class="field">
+          <label for="r-author">Prénom ou pseudo</label>
+          <input id="r-author" name="author" [(ngModel)]="author" maxlength="40" autocomplete="given-name" placeholder="Ex : Camille" />
+        </div>
+
+        <fieldset class="field stars" [attr.aria-describedby]="ratingError() ? 'r-rating-err' : null">
+          <legend>Votre note *</legend>
+          <div class="star-row" role="radiogroup" aria-label="Note de 1 à 5 étoiles">
+            @for (n of [1,2,3,4,5]; track n) {
+              <input type="radio" name="rating" [id]="'star-' + n" [value]="n" [(ngModel)]="rating" class="sr-only" />
+              <label [for]="'star-' + n" [class.on]="n <= (hover() || rating)" (mouseenter)="hover.set(n)" (mouseleave)="hover.set(0)">
+                <span aria-hidden="true">★</span><span class="sr-only">{{ n }} étoile{{ n > 1 ? 's' : '' }}</span>
+              </label>
+            }
+            <span class="star-label" aria-live="polite">{{ labels[(hover() || rating)] }}</span>
+          </div>
+          @if (ratingError(); as e) { <p class="err" id="r-rating-err">{{ e }}</p> }
         </fieldset>
-        <p><label>Votre avis (15 caractères minimum)<br />
-          <textarea name="text" [(ngModel)]="text" rows="4" maxlength="1000" required style="width:100%"></textarea></label></p>
-        <input name="website" [(ngModel)]="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
-        <button type="submit" [disabled]="sending()">Publier mon avis</button>
-        <p role="status" aria-live="polite" [class.warn]="isError()">{{ msg() }}</p>
+
+        <div class="field">
+          <label for="r-text">Votre avis *</label>
+          <textarea id="r-text" name="text" [(ngModel)]="text" rows="5" maxlength="1000" placeholder="Qu'avez-vous aimé ? Dans quelles conditions l'avez-vous utilisé ?"
+            [attr.aria-invalid]="textError() ? 'true' : null" [attr.aria-describedby]="'r-count' + (textError() ? ' r-text-err' : '')"></textarea>
+          <div class="count-row">
+            <span id="r-count" class="hint" [class.ok]="text.trim().length >= 15">{{ text.trim().length }}/1000 · 15 caractères minimum</span>
+          </div>
+          @if (textError(); as e) { <p class="err" id="r-text-err">{{ e }}</p> }
+        </div>
+
+        <input name="website" [(ngModel)]="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap" />
+
+        <div class="actions">
+          <button type="submit" [disabled]="sending()">{{ sending() ? 'Publication…' : 'Publier mon avis' }}</button>
+          <span class="hint">Votre avis est publié immédiatement, sous le nom indiqué.</span>
+        </div>
+        @if (msg()) { <p role="status" aria-live="polite" class="form-msg" [class.err-box]="isError()" [class.ok-box]="!isError()">{{ msg() }}</p> }
       </form>
-      <p class="limit">Les avis marqués « Achat vérifié » sont des avis de démonstration ; les vôtres sont publiés immédiatement et triés comme les autres.</p>
+      <p class="limit">Les avis « Achat vérifié » sont des avis de démonstration ; les vôtres portent la mention « Avis d’un utilisateur ».</p>
     </section>
   `,
 })
@@ -66,21 +92,41 @@ export class Reviews implements OnInit {
   mode = signal<'ai' | 'fallback'>('fallback');
   info = signal('');
   all = signal<Review[]>([]);
-  author = ''; rating = 5; text = ''; website = '';
+  author = ''; rating = 0; text = ''; website = '';
+  labels = ['Choisissez une note', 'Décevant', 'Moyen', 'Bien', 'Très bien', 'Excellent'];
+  hover = signal(0); submitted = signal(false); lastId = signal('');
   sending = signal(false); msg = signal(''); isError = signal(false);
+  ratingError = () => (this.submitted() && !this.rating ? 'Choisissez une note de 1 à 5 étoiles.' : '');
+  textError = () => {
+    if (!this.submitted()) return '';
+    const t = this.text.trim();
+    if (t.length < 15) return `Votre avis est trop court (${t.length}/15 caractères minimum).`;
+    if (/https?:\/\/|www\./i.test(t)) return 'Les liens ne sont pas autorisés dans un avis.';
+    return '';
+  };
   private api = inject(ApiService);
   constructor() { effect(() => { this.all.set(this.original()); this.list.set(this.original()); }); }
   ngOnInit() { this.set('debutant'); }
   submit() {
-    this.sending.set(true); this.msg.set(''); this.isError.set(false);
+    if (this.sending()) return;
+    this.submitted.set(true); this.msg.set(''); this.isError.set(false);
+    if (this.ratingError() || this.textError()) {
+      this.isError.set(true); this.msg.set('Merci de corriger les champs signalés.');
+      setTimeout(() => (document.querySelector('.rform [aria-invalid="true"], .rform .stars') as HTMLElement | null)?.focus?.());
+      return;
+    }
+    this.sending.set(true);
     this.api.addReview(this.id(), { author: this.author, rating: this.rating, text: this.text, website: this.website }).subscribe({
       next: (r) => {
-        this.sending.set(false); this.text = ''; this.msg.set('Merci ! Votre avis est publié.');
+        this.sending.set(false); this.text = ''; this.rating = 0; this.submitted.set(false);
+        this.msg.set('Merci ! Votre avis a bien été publié.');
         if (!r?.id) return;
+        this.lastId.set(r.id);
         this.all.update((l) => [r, ...l]);
         this.profile() === 'brut' ? this.list.set(this.all()) : this.set(this.profile() as Level);
       },
-      error: (e) => { this.sending.set(false); this.isError.set(true); this.msg.set(e?.error?.error || 'Envoi impossible, réessayez.'); },
+      error: (e) => { this.sending.set(false); this.isError.set(true);
+        this.msg.set(e?.error?.error || (e?.status === 0 ? 'Connexion impossible : vérifiez que le serveur est lancé.' : 'Envoi impossible, réessayez dans un instant.')); },
     });
   }
   raw() { this.profile.set('brut'); this.insight.set(null); this.list.set(this.all()); this.info.set(''); }

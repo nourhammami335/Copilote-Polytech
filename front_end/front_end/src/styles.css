@@ -156,3 +156,25 @@ html.calm .buy { box-shadow:none; border:0; padding:0; }
 .insight { background:color-mix(in srgb,var(--accent) 7%,var(--surface)); border:1px solid var(--line); border-radius:14px; padding:.2rem 1rem .8rem; margin:.8rem 0; }
 .pc { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.6rem; } .pc ul { margin:0; padding-left:1.2rem; }
 .pros li::marker { content:"👍 "; } .cons li::marker { content:"⚠️ "; }
+
+/* ====== Formulaire d'avis ====== */
+.rform { margin-top:1.5rem; padding:clamp(1rem,3vw,1.6rem); border:1px solid var(--line); border-radius:var(--radius); background:color-mix(in srgb,var(--accent) 4%,var(--surface)); position:relative; }
+.rform h3 { margin:0 0 .3rem; font-size:1.25rem; }
+.field { margin:1rem 0; border:0; padding:0; } .field > label,.field legend { display:block; font-weight:700; margin-bottom:.35rem; padding:0; }
+.rform input:not([type=radio]),.rform textarea { width:100%; }
+.rform textarea { resize:vertical; min-height:7rem; }
+.rform [aria-invalid="true"] { border-color:#b3261e; background:#fff6f5; }
+.star-row { display:flex; align-items:center; gap:.15rem; }
+.star-row label { font-size:2.1rem; line-height:1; cursor:pointer; color:#c5ccd8; transition:transform .12s,color .12s; padding:.1rem .15rem; }
+.star-row label.on { color:#f5a300; } .star-row label:hover { transform:scale(1.15); }
+.star-row input:focus-visible + label { outline:3px solid var(--focus); outline-offset:2px; border-radius:6px; }
+.star-label { margin-left:.75rem; color:var(--muted); font-size:.95rem; }
+.count-row { display:flex; justify-content:flex-end; } .hint.ok { color:#14532d; }
+.err { color:#b3261e; font-size:.9rem; margin:.35rem 0 0; font-weight:600; } .err::before { content:"⚠ "; }
+.actions { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
+.form-msg { margin:1rem 0 0; padding:.7rem 1rem; border-radius:10px; font-weight:600; }
+.ok-box { background:#e6f6ec; border:1px solid #3a9b5c; color:#14532d; } .err-box { background:#fdecea; border:1px solid #b3261e; color:#7a1710; }
+.trap { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+.reviews li.fresh { animation:fresh 2.5s ease-out; border-radius:10px; }
+@keyframes fresh { from { background:#e6f6ec; } to { background:transparent; } }
+html.contrast .rform [aria-invalid="true"] { border-color:#000; border-width:3px; }
